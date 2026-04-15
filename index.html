@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Track Dog Weight | Smart Scale Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fafaf8;
+            color: #1e1e1c;
+            line-height: 1.5;
+        }
+
+        .page {
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.02), 0 4px 16px rgba(0,0,0,0.03);
+            min-height: 100vh;
+            padding: 0 20px 36px;
+        }
+
+        /* typography */
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a2e2c;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            margin-top: 36px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #f0ebe4;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 28px 0 12px;
+            color: #2a403e;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.08rem;
+            color: #2c2c2a;
+        }
+
+        .article-body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .article-body p {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .serif {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #eef3f0;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: #1e4a4d;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            padding: 24px 0 10px;
+        }
+
+        .hero-tag {
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: #3a4e4b;
+            margin-bottom: 24px;
+        }
+
+        .hero-image-placeholder {
+            background: linear-gradient(145deg, #e7dfd4 0%, #d6cdbe 100%);
+            border-radius: 32px;
+            aspect-ratio: 2 / 3;
+            width: 100%;
+            margin: 24px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+            background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="600" fill="%23d9cdbc"/><circle cx="200" cy="220" r="80" fill="%23b59d7e" opacity="0.3"/><circle cx="160" cy="180" r="40" fill="%23947b5c" opacity="0.2"/><circle cx="260" cy="360" r="60" fill="%238a7355" opacity="0.15"/><text x="80" y="500" font-family="Georgia" font-size="24" fill="%233b3228">📊🐕 digital pet scale</text></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-image-placeholder span {
+            background: rgba(255,255,245,0.8);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            color: #1e3a38;
+            font-size: 1.1rem;
+        }
+
+        .trust-strip {
+            font-size: 1rem;
+            background: #f7f5f0;
+            padding: 16px 18px;
+            border-radius: 24px;
+            margin: 20px 0;
+            color: #1f3e3a;
+            border-left: 6px solid #c0a98b;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1d3f3b;
+            color: white;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.2rem;
+            text-align: center;
+            transition: all 0.15s;
+            border: none;
+            box-shadow: 0 6px 12px rgba(29,63,59,0.1);
+            border: 1px solid #2b5a54;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #1d3f3b;
+            box-shadow: none;
+            border: 1.5px solid #b7a089;
+            margin-top: 12px;
+        }
+
+        .btn-small {
+            padding: 12px 18px;
+            font-size: 1rem;
+            max-width: 200px;
+        }
+
+        .btn:hover {
+            background: #12312e;
+            cursor: pointer;
+        }
+
+        .benefit-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 30px 0 20px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #fdfdfb;
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 1px solid #eeeae3;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 24px 22px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #ede6dd;
+            margin: 32px 0;
+        }
+
+        .product-img-placeholder {
+            background: #e9e2d7;
+            border-radius: 20px;
+            height: 200px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://i.imgur.com/HBEzq7n.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+            color: transparent;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            font-weight: 550;
+            margin-bottom: 6px;
+        }
+
+        .benefit-badge {
+            background: #f4efe9;
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .checklist {
+            background: #f9f7f2;
+            border-radius: 32px;
+            padding: 28px 24px;
+            margin: 36px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #ddd6cb;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist input {
+            width: 24px;
+            height: 24px;
+            accent-color: #1d3f3b;
+            transform: scale(1.1);
+            flex-shrink: 0;
+        }
+
+        .highlight {
+            background: #f3efe8;
+            padding: 22px 24px;
+            border-radius: 24px;
+            font-style: italic;
+            border-left: 6px solid #a88f74;
+            margin: 28px 0;
+        }
+
+        .footnote {
+            font-size: 0.9rem;
+            color: #5b5b55;
+            margin-top: 30px;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #d9cdbc;
+            margin: 32px 0;
+        }
+
+        .cta-box {
+            text-align: center;
+            background: linear-gradient(0deg, #f4f0ea, #fff);
+            padding: 40px 20px;
+            border-radius: 48px;
+        }
+
+        /* mobile thumb friendly */
+        button, .btn {
+            cursor: pointer;
+            min-height: 56px;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.1rem; }
+            h2 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="badge hero-tag">📊 TRACK IT • WEEKLY</div>
+        <h1>TRACK PROGRESS WEEKLY 📊🐕</h1>
+        <div class="hero-sub">Why You Can't Manage What You Don't Measure</div>
+        
+        <!-- Image Placeholder (exactly as described) -->
+        <div class="hero-image-placeholder" aria-label="Golden Retriever standing proudly on a digital pet scale, bright modern home">
+            <span>🐕 Smart scale under $40 →</span>
+        </div>
+
+        <div class="trust-strip">
+            ⭐ “Seeing even 0.2 lb loss keeps me consistent — no more guessing.” — data-driven dog parents
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: flex-start;">
+            <a href="#product-spotlight" class="btn">Check Smart Scale →</a>
+            <a href="#checklist-daily" class="btn btn-secondary">📋 Start weekly habit</a>
+        </div>
+    </div>
+
+    <!-- HOOK / BENEFIT SECTION (from pin description) -->
+    <div style="margin: 20px 0 10px;">
+        <h2 style="border-bottom: none; font-size: 1.8rem; margin-bottom: 8px;">Know exactly — no guesswork</h2>
+        <div class="benefit-grid">
+            <div class="benefit-item"><span class="benefit-icon">📏</span> <strong>Exact weight at home</strong> – avoid stressful vet visits just for weigh-ins.</div>
+            <div class="benefit-item"><span class="benefit-icon">📱</span> <strong>App-connected tracking</strong> – automatic graphs, trends & percentage lost.</div>
+            <div class="benefit-item"><span class="benefit-icon">⚖️</span> <strong>Vet‑approved accuracy</strong> – precise even for wiggly dogs (hold function).</div>
+            <div class="benefit-item"><span class="benefit-icon">💡</span> <strong>Under $40 smart scale</strong> – best pet scale for overweight dogs, data-first care.</div>
+        </div>
+    </div>
+
+    <!-- FULL ARTICLE SECTION (serif body) -->
+    <div class="article-body">
+        
+        <!-- 1. Problem Identification -->
+        <h2>You can’t manage what you don’t measure</h2>
+        <p>You’ve cut back on treats, added extra walks, and tried to “eyeball” your dog’s shape. But after weeks, you’re not sure if anything’s changing. That uncertainty is draining — it makes you doubt your efforts. For data-driven dog parents, guessing is the enemy. Without a reliable number, you’re steering blind. And that’s exactly why weight loss stalls.</p>
+        
+        <!-- 2. Why This Problem Happens -->
+        <h3>Hidden causes behind the scale struggle</h3>
+        <p>Most of us rely on infrequent vet visits or bathroom scales (holding a wiggly dog). Both are inconsistent. Daily fluctuations from water, food, and activity mask real trends. Plus, “cute chonk” culture makes it easy to overlook gradual gain. The truth: small weekly changes are invisible to the eye but crucial for long-term health.</p>
+        
+        <!-- 3. Emotional + Practical Impact -->
+        <h3>How guesswork affects your daily life</h3>
+        <p><strong>Comfort & confidence:</strong> You worry about joint pain and energy. <strong>Time & money:</strong> Extra vet trips for weigh-ins cost hours and stress. <strong>Peace of mind:</strong> You want to know you’re doing right by your pup. Without a home digital pet scale, you’re left with “maybe,” and that erodes motivation.</p>
+        
+        <!-- Insight box (pull quote style) -->
+        <div class="highlight">
+            “Weekly tracking at the same time — morning, before feeding — gives you the true trend line. Daily weight jumps lie; weekly data tells the truth.”
+        </div>
+
+        <!-- 4. Solutions / Tips Section (step-by-step) -->
+        <h2>Practical, vet‑aligned tracking routine</h2>
+        <h3>1. Pick one consistent weigh‑in day & time</h3>
+        <p>Saturday morning, right after potty, before breakfast. Consistency removes noise. Write it down or let the app remember.</p>
+        <h3>2. Use a pet scale with “hold” function</h3>
+        <p>Dogs wiggle. A smart dog scale locks the weight even if they shift — accurate to 0.1 lb. No more wrestling with a bathroom scale.</p>
+        <h3>3. Track the trend, not the daily number</h3>
+        <p>Look at weekly average. If it’s down 0.5% body weight per week, you’re on track. Celebrate every 0.2 lb — it’s real progress.</p>
+        <h3>4. What to avoid</h3>
+        <p>❌ Weighing after meals. ❌ Comparing different scales. ❌ Obsessing over daily dips. ❌ Skipping weeks — momentum is everything.</p>
+        
+        <!-- 5. Product Recommendation Section (integrated) -->
+        <h2 id="product-spotlight">The smart helper: digital pet scale for medium dogs</h2>
+        <p>This isn’t about buying another gadget. It’s about having a reliable co-pilot. The right scale makes tracking effortless and even — dare we say — rewarding.</p>
+
+        <!-- PRODUCT CARD (only 1 product as per input; show 1 beautifully) -->
+        <div class="product-card">
+            <div class="product-img-placeholder" style="background-image: url('https://i.imgur.com/HBEzq7n.jpeg');" role="img" aria-label="Digital pet scale for medium dogs, modern design"></div>
+            <div class="product-title">🐾 Digital Pet Scale for Medium Dogs</div>
+            <div class="benefit-badge">⭐ Vet‑approved • under $40</div>
+            <p style="margin-top: 12px;"><strong>Why it matters:</strong> Large non‑slip platform, hold function for wiggly pups, and memory recall for up to 3 dogs. Some models sync with an app to generate weight graphs.</p>
+            <p><strong>How it helps:</strong> Eliminates vet weigh‑in stress. You’ll see the exact trend, stay accountable, and adjust portions with confidence. Perfect for data‑driven progress trackers.</p>
+            <p style="font-size: 1rem; background: #f5f1ea; padding: 8px 16px; border-radius: 30px; display: inline-block;">🎯 Best for: medium breeds, overweight dogs, multi‑pet homes</p>
+            <div style="margin: 20px 0 8px;">
+                <a href="https://amzn.to/4crXNbZ" class="btn btn-small" style="display:inline-block; width:auto; padding: 14px 28px;">🔍 Check Price & Details →</a>
+            </div>
+            <p style="font-size:0.9rem; opacity:0.8;">#ad · trusted affiliate recommendation</p>
+        </div>
+        
+        <!-- 6. How to Choose the Right Product (criteria) -->
+        <h2>What to look for before you buy</h2>
+        <p>Not all pet scales are created equal. As a progress‑tracking enthusiast, focus on these:</p>
+        <ul style="margin-left: 24px; margin-bottom: 24px; font-family: Georgia, serif;">
+            <li><strong>Hold / stable function</strong> — essential for accuracy with active dogs.</li>
+            <li><strong>Platform size & comfort</strong> — medium dogs need at least 20" wide; non‑slip surface.</li>
+            <li><strong>Weight capacity & precision</strong> — up to 150 lbs, 0.1 lb increments.</li>
+            <li><strong>Memory / app integration</strong> — graphs make trends visible.</li>
+            <li><strong>Budget & durability</strong> — solid options under $40 with tempered glass.</li>
+        </ul>
+        
+        <!-- 7. Common Mistakes Section -->
+        <h2>Mistakes even smart owners make</h2>
+        <p><strong>❌ Using human scale + subtraction:</strong> wildly inaccurate, kills consistency.<br>
+        <strong>❌ Weighing only at the vet:</strong> too infrequent to catch plateaus early.<br>
+        <strong>❌ Ignoring the “hold” feature:</strong> you’ll get frustrated and stop tracking.<br>
+        <strong>✅ Fix:</strong> Invest in a dedicated digital pet scale — it’s the accountability tool that makes weight loss stick.</p>
+        
+        <!-- 8. Quick Daily Action / Checklist Section (interactive) -->
+        <div class="checklist" id="checklist-daily">
+            <h3 style="margin-top: 0; font-size: 1.9rem;">📋 Weekly weigh‑in checklist</h3>
+            <p style="margin-bottom: 20px;">Tap each box — small wins build big results.</p>
+            <div class="checklist-item">
+                <input type="checkbox" id="step1"> <label for="step1"><strong>Same day, same time</strong> (morning, pre‑meal)</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="step2"> <label for="step2"><strong>Scale on hard, level floor</strong></label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="step3"> <label for="step3"><strong>Use “hold” function / wait for lock</strong></label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="step4"> <label for="step4"><strong>Record in app or journal</strong></label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="step5"> <label for="step5"><strong>Compare to last week’s trend, not yesterday</strong></label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="step6"> <label for="step6"><strong>Celebrate every 0.2 lb loss</strong> 🎉</label>
+            </div>
+        </div>
+        <script>
+            (function(){
+                // tiny interactivity: store checklist state in localStorage for fun
+                const checkboxes = document.querySelectorAll('.checklist input[type=checkbox]');
+                checkboxes.forEach((cb, idx) => {
+                    const saved = localStorage.getItem('dogScaleChecklist'+idx);
+                    if (saved === 'true') cb.checked = true;
+                    cb.addEventListener('change', (e) => {
+                        localStorage.setItem('dogScaleChecklist'+idx, cb.checked);
+                    });
+                });
+            })();
+        </script>
+
+        <!-- 9. Conclusion / Encouragement -->
+        <h2>You’re already on the right path</h2>
+        <p>Choosing to measure is the single most effective step toward your dog’s healthier, more energetic life. You don’t need perfection — just a simple weekly ritual. With a smart scale under $40, you turn “I hope” into “I know.” And that knowledge brings peace of mind, confidence, and real results.</p>
+        
+        <div class="cta-box">
+            <p style="font-size: 1.6rem; font-weight: 450; margin-bottom: 8px;">📊🐕 Ready to track with clarity?</p>
+            <p style="margin-bottom: 24px;">Join thousands of data‑driven dog parents.</p>
+            <a href="https://amzn.to/4crXNbZ" class="btn" style="max-width:280px; margin:0 auto;">Check Smart Scale →</a>
+            <p style="margin-top: 24px; font-size: 0.95rem;">No more guessing. Just progress you can see.</p>
+        </div>
+        
+        <!-- tiny footnote / trust -->
+        <hr>
+        <p class="footnote">*Vet-approved pet scale under $40. This page is designed to educate and empower. Affiliate links support our work at no extra cost. Always consult your vet for a weight management plan.</p>
+    </div> <!-- end article-body -->
+    
+    <!-- secondary CTA / bottom strip (matching Canva bottom strip) -->
+    <div style="margin-top: 32px; text-align: center; font-size: 1.1rem; background: #e7dfd4; padding: 16px; border-radius: 40px;">
+        <span style="font-weight:600;">Smart scale under $40 →</span> 
+        <a href="https://amzn.to/4crXNbZ" style="margin-left: 8px; color:#1d3f3b; font-weight:700;">Check Smart Scale →</a>
+    </div>
+</div> <!-- end page -->
+</body>
+</html>
